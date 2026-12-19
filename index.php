@@ -113,7 +113,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <div class="info-content">
           <h1 class="name" title="Aravind N">Aravind N</h1>
 
-<p class="title" id="typingText"><span class="role-shimmer" aria-hidden="true"></span><span class="role-dot" aria-hidden="true"></span><span class="role-viewport"><span class="role-text">Multimedia Content Developer</span></span></p>
+<p class="title" id="typingText"><span class="role-text">Multimedia Content Developer</span></p>
 
         </div>
 
@@ -583,48 +583,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </ol>
   </section>
 
-
-  <!-- ================= SKILLS ================= -->
-  <section class="skill">
-
-    <h3 class="h3 skills-title">My skills</h3>
-    <ul class="skills-list content-card">
-
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">Web Development</h5>
-          <data value="80">80%</data>
-        </div>
-        <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 80%;"></div></div>
-      </li>
-
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">Project Management</h5>
-          <data value="70">70%</data>
-        </div>
-        <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 70%;"></div></div>
-      </li>
-
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">Videography &amp; Video Editing</h5>
-          <data value="70">70%</data>
-        </div>
-        <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 70%;"></div></div>
-      </li>
-
-      <li class="skills-item">
-        <div class="title-wrapper">
-          <h5 class="h5">WordPress</h5>
-          <data value="60">60%</data>
-        </div>
-        <div class="skill-progress-bg"><div class="skill-progress-fill" style="width: 60%;"></div></div>
-      </li>
-
-    </ul>
-  </section>
-
 </article>
 
 
@@ -959,17 +917,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           <h2 class="h2 article-title">Contact</h2>
         </header>
 
-        <section class="mapbox" data-mapbox>
-  <figure>
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.667526385663!2d55.2707822150107!3d25.204849983918257!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43415d1f0001%3A0x92b44c093d6a9e0f!2sDubai%2C%20United%20Arab%20Emirates!5e0!3m2!1sen!2sbd!4v1701320880000!5m2!1sen!2sbd"
-      width="400" height="300" loading="lazy"></iframe>
-  </figure>
-</section>
-
-
-
-<section class="contact-form">
+        <section class="contact-form">
 
   <h3 class="h3 form-title">Contact Form</h3>
 
@@ -1098,35 +1046,20 @@ let rolePaused = false;
 const rolePill = document.getElementById("typingText");
 const roleTextEl = rolePill ? rolePill.querySelector(".role-text") : null;
 
-function renderRoleLetters(text) {
-  roleTextEl.innerHTML = "";
-  Array.from(text).forEach((char, i) => {
-    const span = document.createElement("span");
-    span.className = "role-char";
-    span.textContent = char === " " ? "\u00A0" : char;
-    span.style.animationDelay = `${i * 18}ms`;
-    roleTextEl.appendChild(span);
-  });
-}
-
 if (rolePill && roleTextEl) {
   rolePill.addEventListener("mouseenter", () => { rolePaused = true; });
   rolePill.addEventListener("mouseleave", () => { rolePaused = false; });
 
   setInterval(() => {
     if (rolePaused) return;
-
-    rolePill.classList.remove("is-sweeping");
-    void rolePill.offsetWidth;
-    rolePill.classList.add("is-sweeping");
-    roleTextEl.classList.add("is-fading-out");
+    roleTextEl.classList.add("is-hidden");
 
     setTimeout(() => {
       roleIndex = (roleIndex + 1) % roles.length;
-      roleTextEl.classList.remove("is-fading-out");
-      renderRoleLetters(roles[roleIndex]);
-    }, 220);
-  }, 3200);
+      roleTextEl.textContent = roles[roleIndex];
+      roleTextEl.classList.remove("is-hidden");
+    }, 260);
+  }, 3000);
 }
 </script>
  <script>

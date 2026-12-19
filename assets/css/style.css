@@ -428,120 +428,32 @@ main {
 
 .info-content .title,
 #typingText {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid rgba(255, 219, 112, 0.25);
+  background: transparent;
+  border: none;
   font-family: var(--ff-body);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: var(--fw-500);
   letter-spacing: 0.01em;
-  min-height: 32px;
+  line-height: 1.45;
+  min-height: 22px;
   max-width: 100%;
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
+  padding: 2px 0;
   white-space: nowrap;
-  overflow: hidden;
-  transition: border-color var(--transition-1), background var(--transition-1);
-}
-
-#typingText:hover {
-  border-color: rgba(255, 219, 112, 0.48);
-  background: rgba(255, 219, 112, 0.14);
-}
-
-.role-shimmer {
-  position: absolute;
-  inset: 0;
-  width: 55%;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(255, 219, 112, 0.24) 50%,
-    transparent 100%
-  );
-  transform: translateX(-160%);
-  pointer-events: none;
-}
-
-#typingText.is-sweeping .role-shimmer {
-  animation: roleSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes roleSweep {
-  0% { transform: translateX(-140%); }
-  100% { transform: translateX(280%); }
-}
-
-.role-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px rgba(255, 219, 112, 0.8);
-  flex-shrink: 0;
-  animation: rolePulse 2.4s ease-in-out infinite;
-}
-
-@keyframes rolePulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 219, 112, 0.45);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(0.92);
-    box-shadow: 0 0 0 5px rgba(255, 219, 112, 0);
-  }
-}
-
-.role-viewport {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  overflow: hidden;
 }
 
 .role-text {
-  display: inline-flex;
-  align-items: center;
-  line-height: 18px;
-  opacity: 1;
-  filter: blur(0);
-  transform: scale(1);
-  transition: opacity 0.22s ease, filter 0.22s ease, transform 0.22s ease;
-}
-
-.role-text.is-fading-out {
-  opacity: 0;
-  filter: blur(4px);
-  transform: scale(0.97);
-}
-
-.role-char {
   display: inline-block;
-  opacity: 0;
-  filter: blur(5px);
-  transform: translateX(4px);
-  animation: charResolve 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  line-height: 1.45;
+  opacity: 1;
+  transition: opacity 0.26s ease;
 }
 
-@keyframes charResolve {
-  0% {
-    opacity: 0;
-    filter: blur(5px);
-    transform: translateX(4px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateX(0);
-  }
+.role-text.is-hidden {
+  opacity: 0;
 }
 
 .info_more-btn {
@@ -1611,9 +1523,8 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .info-content .title,
   #typingText {
-    font-size: 11px;
-    padding: 5px 10px;
-    gap: 6px;
+    font-size: 12px;
+    padding: 0;
   }
 
   .timeline-list { margin-left: 28px; }
@@ -1907,14 +1818,14 @@ textarea.form-input::-webkit-resizer { display: none; }
   .info-content .name {
     font-size: 24px;
     white-space: nowrap;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   .info-content .title,
   #typingText {
     width: 100%;
     margin-inline: auto;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .info_more-btn { display: none; }
